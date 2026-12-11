@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { SmoothScroll } from "@/components/layout/SmoothScroll";
+import { ScrollProgress } from "@/components/layout/ScrollProgress";
 import { Cursor } from "@/components/layout/Cursor";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SiteFooter } from "@/components/layout/SiteFooter";
@@ -47,6 +48,7 @@ export default function RootLayout({
       </head>
       <body>
         <SmoothScroll />
+        <ScrollProgress />
         <Cursor />
         <SiteHeader />
         <PageTransition>

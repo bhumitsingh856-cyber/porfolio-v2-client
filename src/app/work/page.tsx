@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { projects } from "@/lib/projects";
-import { Reveal } from "@/components/primitives/Reveal";
+import { Reveal, Stagger, StaggerItem } from "@/components/primitives/Reveal";
+import { AnimatedText } from "@/components/primitives/AnimatedText";
 import { SectionLabel } from "@/components/primitives/SectionLabel";
 import type { Metadata } from "next";
 
@@ -21,43 +22,44 @@ export default function WorkPage() {
         <Reveal>
           <SectionLabel index="(W)">Work · 2025 — Present</SectionLabel>
         </Reveal>
-        <Reveal delay={0.05}>
-          <h1 className="text-display mt-6 text-[clamp(3rem,10vw,9rem)] font-semibold">
-            Selected work.
-          </h1>
-        </Reveal>
+        <h1 className="text-display mt-6 text-[clamp(3rem,10vw,9rem)] font-semibold">
+          <AnimatedText text="Selected work." delay={0.1} />
+        </h1>
 
-        <ul className="mt-20 border-t hairline">
+        <Stagger as="ul" stagger={0.07} className="mt-20 border-t hairline">
           {projects.map((p, i) => (
-            <li key={p.slug} className="border-b hairline">
+            <StaggerItem key={p.slug} as="li" className="border-b hairline">
               <Link
                 href={`/work/${p.slug}`}
-                className="group grid gap-4 py-8 md:grid-cols-12 md:items-baseline md:gap-6 md:py-12"
+                data-cursor="View"
+                className="group relative grid gap-4 overflow-hidden py-8 transition-colors duration-500 md:grid-cols-12 md:items-baseline md:gap-6 md:py-12"
               >
-                <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground md:col-span-1">
+                {/* fill sweep behind the row on hover */}
+                <span aria-hidden className="absolute inset-0 origin-bottom scale-y-0 bg-foreground/[0.04] transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-y-100" />
+                <span className="relative font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground md:col-span-1">
                   ({String(i + 1).padStart(2, "0")})
                 </span>
-                <span className="text-display text-[clamp(2rem,6vw,5rem)] font-medium leading-[0.95] md:col-span-6">
+                <span className="text-display relative text-[clamp(2rem,6vw,5rem)] font-medium leading-[0.95] transition-transform duration-500 ease-out group-hover:translate-x-3 md:col-span-6">
                   {p.name}
                 </span>
-                <span className="text-sm text-muted-foreground md:col-span-3">
+                <span className="relative text-sm text-muted-foreground md:col-span-3">
                   {p.role}
                 </span>
-                <span className="inline-flex items-center justify-end gap-2 text-sm md:col-span-2">
+                <span className="relative inline-flex items-center justify-end gap-2 text-sm md:col-span-2">
                   <span className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
                     {p.year}
                   </span>
                   <span
                     aria-hidden
-                    className="grid h-9 w-9 place-items-center rounded-full border hairline transition-transform group-hover:rotate-45"
+                    className="grid h-9 w-9 place-items-center rounded-full border hairline transition-all duration-500 group-hover:rotate-45 group-hover:bg-foreground group-hover:text-paper"
                   >
                     ↗
                   </span>
                 </span>
               </Link>
-            </li>
+            </StaggerItem>
           ))}
-        </ul>
+        </Stagger>
       </div>
     </section>
   );

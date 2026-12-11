@@ -1,5 +1,6 @@
 import { profile } from "@/lib/profile";
 import { Reveal } from "@/components/primitives/Reveal";
+import { AnimatedText } from "@/components/primitives/AnimatedText";
 import { SectionLabel } from "@/components/primitives/SectionLabel";
 
 export default function ContactPage() {
@@ -9,11 +10,9 @@ export default function ContactPage() {
         <Reveal>
           <SectionLabel index="(C)">Contact</SectionLabel>
         </Reveal>
-        <Reveal delay={0.05}>
-          <h1 className="text-display mt-6 text-[clamp(3rem,11vw,11rem)] font-semibold leading-[0.92]">
-            Let’s talk.
-          </h1>
-        </Reveal>
+        <h1 className="text-display mt-6 text-[clamp(3rem,11vw,11rem)] font-semibold leading-[0.92]">
+          <AnimatedText text="Let’s talk." delay={0.1} />
+        </h1>
         <Reveal delay={0.1}>
           <a
             href={`mailto:${profile.email}`}

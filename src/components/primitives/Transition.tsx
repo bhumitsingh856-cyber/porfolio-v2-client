@@ -1,15 +1,13 @@
-// components/PageTransition.tsx
 'use client';
 
-import { AnimatePresence, motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'motion/react';
 import { usePathname } from 'next/navigation';
 
-const variants = {
-  initial: { opacity: 0, y: 16 },
-  animate: { opacity: 1, y: 0 },
-  exit: { opacity: 0, y: -16 },
-};
-
+/**
+ * Route transition: the incoming page fades in from a soft blur + slight
+ * rise/scale while the outgoing one dissolves upward. "wait" mode keeps
+ * only one page mounted at a time so scroll resets cleanly.
+ */
 export default function PageTransition({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
 
@@ -17,11 +15,10 @@ export default function PageTransition({ children }: { children: React.ReactNode
     <AnimatePresence mode="wait" initial={false}>
       <motion.div
         key={pathname}
-        initial="initial"
-        animate="animate"
-        exit="exit"
-        variants={variants}
-        transition={{ duration: 0.3, ease: 'easeInOut' }}
+        initial={{ opacity: 0, y: 24, scale: 0.998 }}
+        animate={{ opacity: 1, y: 0, scale: 1 }}
+        exit={{ opacity: 0, y: -18, scale: 0.998 }}
+        transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
         className="w-full"
       >
         {children}

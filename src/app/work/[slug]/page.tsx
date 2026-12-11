@@ -47,7 +47,7 @@ export default function ProjectPage({ params }: { params: Promise<{ slug: string
                 Case study · {project.year}
               </SectionLabel>
             </Reveal>
-            <Reveal delay={0.05}>
+            <Reveal delay={0.05} variant="blur">
               <h1 className="text-display mt-6 text-[clamp(3rem,10vw,10rem)] font-semibold leading-[0.95] tracking-tight">
                 {project.name}.
               </h1>

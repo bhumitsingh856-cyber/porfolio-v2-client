@@ -11,7 +11,7 @@ interface EnhancedMarkdownProps {
 
 export default function EnhancedMarkdown({ content, className }: EnhancedMarkdownProps) {
     return (
-        <div className={cn("prose prose-sm dark:prose-invert max-w-none", className)}>
+        <div className={cn("prose prose-sm dark:prose-invert max-w-none px-2", className)}>
             <ReactMarkdown
                 remarkPlugins={[remarkGfm]}
                 rehypePlugins={[rehypeHighlight]}
@@ -81,7 +81,7 @@ export default function EnhancedMarkdown({ content, className }: EnhancedMarkdow
                             href={href}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="text-sky-500 break-all hover:underline text-sm"
+                            className="text-blue-500 break-all hover:underline text-sm"
                         >
                             {children}
                         </a>
