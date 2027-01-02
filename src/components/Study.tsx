@@ -103,14 +103,28 @@ export function Study({ index }: { index: number }) {
         ))}
       </nav>
       <div className="wrap">
-        <section id="Overview" className="columns">
-          <h2 className="eyebrow">{p.year} / Overview</h2>
+        <section id="Overview" className="study-overview">
           <div>
-            <p className="lead">{p.summary}</p>
-            <ul className="mt-8">
-              {p.features.map((f) => (
-                <li className="line" key={f}>
-                  {f}
+            <h2 className="eyebrow">
+              Overview <span aria-hidden="true"> / </span> {p.year}
+            </h2>
+            <p className="study-intro">{p.summary}</p>
+          </div>
+          <div>
+            <h3 className="eyebrow" id="feature-heading">
+              Key features
+            </h3>
+            <ul
+              data-lenis-prevent
+              tabIndex={0}
+              aria-labelledby="feature-heading"
+            >
+              {p.features.map((feature, i) => (
+                <li key={feature}>
+                  <span className="eyebrow" aria-hidden="true">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  {feature}
                 </li>
               ))}
             </ul>

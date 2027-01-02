@@ -191,7 +191,8 @@ export const projects: Project[] = [
     frame3: "/orion-ai/gen.png",
     // // logo:"/orion-ai/logo.png",
     role: "Multimodal AI Workspace",
-    tagline: "Ask questions about documents, search the web and generate images.",
+    tagline:
+      "Ask questions about documents, search the web and generate images.",
     summary:
       "Unified multimodal AI workspace combining RAG, vision understanding, image generation, and web search. Built with Next.js, LangChain JS, Pinecone, and MongoDB. Features persistent chat memory and Clerk authentication.",
     features: [
