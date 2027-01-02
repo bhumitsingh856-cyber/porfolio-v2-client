@@ -7,24 +7,25 @@ import { SiteFooter } from "@/components/layout/SiteFooter";
 import PageTransition from "@/components/primitives/Transition";
 import { AboutChatbot } from "@/components/layout/AboutChatbot";
 import "./globals.css";
+import "./studio.css";
 
 export const metadata: Metadata = {
   title: "Bhumit Singh — Engineer & AI Systems Builder",
   description:
-    "Portfolio of Bhumit Singh — a B.Tech CSE (AI & ML) undergrad in Indore, India, building multi-agent systems, RAG pipelines, and refined web interfaces.",
+    "Portfolio of Bhumit Singh — a B.Tech CSE (AI & ML) undergrad in Indore, India, exploring machine learning, AI agents and web development.",
   authors: [{ name: "Bhumit Singh" }],
   openGraph: {
     title: "Bhumit Singh — Engineer & AI Systems Builder",
     description:
-      "Selected work, projects and writing by Bhumit Singh — full-stack & AI engineering from Indore, India.",
+      "AI applications and machine learning projects by Bhumit Singh — full-stack & AI engineering from Indore, India.",
     type: "website",
   },
   twitter: {
     card: "summary",
   },
-  icons:{
-     icon: "/logo.png",
-  }
+  icons: {
+    icon: "/logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -33,8 +34,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(localStorage.getItem('theme')==='dark')document.documentElement.classList.add('dark')}catch{}",
+          }}
+        />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link
           rel="preconnect"
@@ -47,6 +54,9 @@ export default function RootLayout({
         />
       </head>
       <body>
+        <div className="intro-mark" aria-hidden="true">
+          BS<span>.</span>
+        </div>
         <SmoothScroll />
         <ScrollProgress />
         <Cursor />

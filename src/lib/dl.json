@@ -1,0 +1,21 @@
+[
+  {
+    "name": "AI-generated image classifier",
+    "slug": "ai-image-classifier",
+    "tech": ["Python", "PyTorch", "torchvision", "Pillow", "FastAPI"],
+    "status": "in progress",
+    "category": "Computer vision",
+    "summary": "I’m training a convolutional neural network to distinguish AI-generated images from real ones.",
+    "workflow": [
+      "Image upload",
+      "64 × 64 RGB input",
+      "Three CNN blocks",
+      "Two class scores",
+      "Softmax probabilities"
+    ],
+    "github": "https://github.com/bhumitsingh856-cyber/AI-Image-Classifier",
+    "notebook": "https://github.com/bhumitsingh856-cyber/AI-Image-Classifier/blob/main/cnn.ipynb",
+    "source": "https://github.com/bhumitsingh856-cyber/AI-Image-Classifier/blob/main/model.py",
+    "api": "https://github.com/bhumitsingh856-cyber/AI-Image-Classifier/blob/main/app.py"
+  }
+]

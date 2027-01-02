@@ -1,0 +1,76 @@
+[
+  {
+    "name": "Spam classifier",
+    "slug": "spam-email-classifier",
+    "github": "https://github.com/bhumitsingh856-cyber/spam-email-classifier",
+    "task": "Text classification",
+    "input": "Email text",
+    "output": "Spam or legitimate",
+    "result": "96.72%",
+    "metric": "Test accuracy",
+    "test": "33%",
+    "model": "TF-IDF + logistic regression",
+    "summary": "I cleaned the email text, converted words into TF-IDF features and trained a logistic regression classifier. The FastAPI endpoint returns the predicted class and a spam flag.",
+    "tech": [
+      "Python",
+      "Scikit-Learn",
+      "Pandas",
+      "NLP",
+      "FastAPI",
+      "Numpy"
+    ],
+    "book": "eda",
+    "tint": "#e5a452",
+    "live": "https://spam-email-classifier-dkwt.onrender.com/",
+    "liveLabel": "Live demo"
+  },
+  {
+    "name": "Sentiment analysis",
+    "slug": "sentimental-analysis",
+    "github": "https://github.com/bhumitsingh856-cyber/sentimental-analysis",
+    "task": "Text classification",
+    "input": "IMDb movie review",
+    "output": "Positive or negative",
+    "result": "89.42%",
+    "metric": "Test accuracy",
+    "test": "33%",
+    "model": "TF-IDF + logistic regression",
+    "summary": "I removed duplicate IMDb reviews and trained a logistic regression model on TF-IDF features. CineScore displays a sentiment label and a confidence score for each review.",
+    "tech": [
+      "Python",
+      "Scikit-Learn",
+      "Pandas",
+      "NLP",
+      "FastAPI"
+    ],
+    "book": "pre",
+    "tint": "#a38ce8",
+    "live": "https://sentimental-analysis-6j5b.onrender.com/",
+    "liveLabel": "Live demo"
+  },
+  {
+    "name": "Mental health prediction",
+    "slug": "mental-health-prediction",
+    "github": "https://github.com/bhumitsingh856-cyber/Mental-Health-Prediction",
+    "task": "Regression",
+    "input": "Student survey data",
+    "output": "Dataset score",
+    "result": "0.907",
+    "metric": "Test R²",
+    "test": "30%",
+    "model": "K-nearest neighbors",
+    "summary": "I used study habits, sleep, screen time and other survey fields to estimate the dataset’s mental health score. I tuned the regressor with five-fold randomized search. This is a dataset exercise with no clinical validation.",
+    "tech": [
+      "Python",
+      "Scikit-Learn",
+      "Pandas",
+      "Numpy",
+      "FastAPI",
+      "Seaborn"
+    ],
+    "book": "pre",
+    "tint": "#51bca4",
+    "live": "https://mental-health-prediction-9n98.onrender.com/docs",
+    "liveLabel": "Live API"
+  }
+]

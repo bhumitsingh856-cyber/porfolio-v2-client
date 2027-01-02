@@ -1,98 +1,93 @@
+import { CurrentStudy } from "@/components/DeepLearning";
 import { profile } from "@/lib/profile";
+import { projects } from "@/lib/projects";
+import { SkillsExplorer } from "@/components/home/SkillsExplorer";
 import { Reveal } from "@/components/primitives/Reveal";
-import { SkillAccordion } from "@/components/skills/SkillAccordion";
-import { Parallax } from "@/components/primitives/Parallax";
-import { SectionLabel } from "@/components/primitives/SectionLabel";
-import { ImagePlaceholder } from "@/components/primitives/ImagePlaceholder";
+import activity from "@/lib/activity.json";
 
-export default function AboutPage() {
+export default function About() {
   return (
-    <section className="bg-background">
-      <div className="mx-auto max-w-[1600px] px-6 pt-40 pb-28 md:px-10 md:pt-48 md:pb-40">
-        <div className="grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <Reveal>
-              <SectionLabel index="(A)">About</SectionLabel>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <h1 className="text-display mt-6 text-[clamp(2.5rem,8vw,7rem)] font-semibold leading-[0.95]">
-                Engineer.
-                <br />
-                <span className="italic text-muted-foreground">Curious.</span>
-                <br />
-                Shipping.
-              </h1>
-            </Reveal>
-          </div>
-          <div className="md:col-span-4 md:col-start-9">
-            <Reveal variant="scale">
-              <Parallax speed={36}>
-                <ImagePlaceholder label={profile.initials} ratio="3 / 4" />
-              </Parallax>
-            </Reveal>
-          </div>
+    <div className="wrap pt-32 pb-20">
+      <p className="eyebrow">About / {profile.location}</p>
+      <h1 className="headline">Bhumit Singh.</h1>
+      <div className="columns">
+        <div>
+          <p className="lead">
+            I work on machine learning, AI agents and web applications.
+          </p>
+          <a className="pill my-6" href="/Bhumit-Singh.pdf" download>
+            Download résumé ↓
+          </a>
         </div>
-
-        <div className="mt-24 grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <SectionLabel>Bio</SectionLabel>
-          </div>
-          <div className="space-y-6 md:col-span-7">
-            <p className="text-lg leading-relaxed text-foreground md:text-xl">{profile.about}</p>
-            {profile.bio.map((p, i) => (
-              <Reveal key={i} delay={i * 0.05}>
-                <p className="text-lg leading-relaxed text-foreground md:text-xl">
-                  {p}
-                </p>
-              </Reveal>
-            ))}
-          </div>
-        </div>
-
-        <div className="mt-24 grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <SectionLabel>Education</SectionLabel>
-          </div>
-          <ol className="md:col-span-7">
-            {profile.education.map((e, i) => (
-              <Reveal
-                key={i}
-                delay={i * 0.05}
-                as="li"
-                className="group grid gap-2 border-t hairline py-6 transition-all duration-500 hover:pl-3 md:grid-cols-12"
-              >
-                <span className="font-mono text-[11px] uppercase tracking-[0.25em] text-muted-foreground md:col-span-3">
-                  {e.period}
-                </span>
-                <div className="md:col-span-7">
-                  <p className="text-display text-xl font-medium transition-transform duration-500 group-hover:translate-x-1">{e.title}</p>
-                  <p className="text-sm text-muted-foreground">{e.org}</p>
-                </div>
-                <span className="font-mono text-sm md:col-span-2 md:text-right">
-                  {e.meta}
-                </span>
-              </Reveal>
-            ))}
-          </ol>
-        </div>
-
-        <div className="mt-24 grid gap-12 md:grid-cols-12">
-          <div className="md:col-span-4">
-            <div className="md:sticky md:top-32">
-              <SectionLabel>Skills</SectionLabel>
-              <Reveal delay={0.08}>
-                <p className="mt-5 max-w-xs text-sm leading-relaxed text-muted-foreground">
-                  Six stacks, one toolbox. Open a row to see what lives inside
-                  — click again to fold it away.
-                </p>
-              </Reveal>
-            </div>
-          </div>
-          <div className="md:col-span-8">
-            <SkillAccordion />
-          </div>
+        <div>
+          {profile.bio.map((x) => (
+            <p className="mb-4 text-lg" key={x}>
+              {x}
+            </p>
+          ))}
         </div>
       </div>
-    </section>
+      <section className="columns line py-12">
+        <h2 className="eyebrow">Currently</h2>
+        <div className="space-y-4 text-lg">
+          <p>
+            <CurrentStudy />
+          </p>
+          <p>
+            <b>My setup</b> · Next.js and TypeScript for interfaces, FastAPI and
+            LangGraph for agents, PostgreSQL for memory.
+          </p>
+        </div>
+      </section>
+      <section id="timeline" className="columns line py-12">
+        <h2 className="eyebrow">Education & development</h2>
+        <div className="timeline">
+          {[
+            ...profile.education
+              .slice()
+              .reverse()
+              .map((e) => [e.period, e.title, e.org + " · " + e.meta]),
+            ...projects
+              .slice()
+              .sort((a, b) => Date.parse(a.year) - Date.parse(b.year))
+              .map((p) => [p.year, p.name, p.tagline]),
+          ].map(([date, name, info]) => (
+            <Reveal key={name}>
+              <div className="pb-8">
+                <span className="eyebrow">{date}</span>
+                <h3 className="my-2 text-xl font-semibold">{name}</h3>
+                <p>{info}</p>
+              </div>
+            </Reveal>
+          ))}
+        </div>
+      </section>
+      <section className="line py-8">
+        <div className="bar flex-wrap">
+          <h2 className="text-xl font-semibold">GitHub contributions</h2>
+          <a className="story-link" href={profile.github}>
+            GitHub ↗
+          </a>
+        </div>
+        <div
+          className="calendar"
+          role="img"
+          aria-label="Daily GitHub contribution levels from low to high"
+        >
+          {activity.map(([date, level]) => (
+            <i
+              key={date}
+              title={date + " · Level " + level + "/4"}
+              style={{ opacity: 0.08 + Number(level) * 0.23 }}
+            />
+          ))}
+        </div>
+        <div className="bar text-xs">
+          <span>{activity[0][0]}</span>
+          <span>Snapshot through {activity[activity.length - 1][0]}</span>
+        </div>
+      </section>
+      <SkillsExplorer />
+    </div>
   );
 }

@@ -18,13 +18,10 @@ export const profile = {
     "Improving",
     "Curious",
   ],
-  about:
-    "I'm a Full-Stack AI Engineer who builds AI products from agentic workflows to polished interfaces.",
+  about: "I build AI applications and train machine learning models in Python.",
   bio: [
-    "I design and develop end-to-end AI applications that actually work. My focus is on multi-agent systems, RAG pipelines, and LLM-powered products using LangGraph, LangChain, and modern full-stack tools.",
-    "I believe AI should be more than a demo — it should be usable, reliable. That's why I ship complete products, not just API wrappers.",
-    "Right now, I'm learning Machine Learning & Deep Learning — building a strong foundation in how models actually work",
-    "B.Tech CSE (AI & ML) @ IPS Academy, Indore | CGPA: 8.8 | Graduating 2028",
+    "My projects range from email classification and movie review sentiment analysis to multi-agent research and document search.",
+    "I use Python and scikit-learn for model experiments, FastAPI for APIs and Next.js for interfaces.",
   ],
   education: [
     {
@@ -51,7 +48,7 @@ export const profile = {
     Frontend: ["React", "Next.js", "Tailwind CSS", "Shadcn UI"],
     Backend: ["Node.js", "Express", "FastAPI", "MongoDB", "PostgreSQL", "SQL"],
     AI: ["LangChain", "LangGraph", "RAG", "LLMs", "MCP"],
-    ML: ["Numpy", "Pandas", "Matplotlib", "Seaborn", "Scikit-Learn", "NLP"],
+    ML: ["PyTorch", "Pandas", "Matplotlib", "Seaborn", "Scikit-Learn", "NLP"],
     Tools: ["Clerk", "Cloudinary", "LangSmith", "Git"],
   },
 

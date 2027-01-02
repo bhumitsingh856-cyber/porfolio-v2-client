@@ -1,162 +1,230 @@
 "use client";
-import Link from "next/link";
-import { motion, useReducedMotion, useScroll, useTransform } from "motion/react";
-import { useRef } from "react";
-import { projects } from "@/lib/projects";
-import { Reveal } from "@/components/primitives/Reveal";
-import { Magnetic } from "@/components/primitives/Magnetic";
-import { SectionLabel } from "@/components/primitives/SectionLabel";
+import { useRef, useState, useEffect, type CSSProperties } from "react";
+import { projects, type Project } from "@/lib/projects";
+import { ProjectLink as Link } from "@/components/primitives/Transition";
+import models from "@/lib/ml.json";
 
-function ProjectRow({
-  index,
-  project,
-}: {
-  index: number;
-  project: (typeof projects)[number];
-}) {
-  const ref = useRef<HTMLDivElement>(null);
-  const reduced = useReducedMotion();
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
-  /* Inner-image parallax: the photo itself drifts inside its frame. */
-  const imgY = useTransform(scrollYProgress, [0, 1], ["-9%", "9%"]);
-  /* Oversized index numeral drifts behind the row at a different speed. */
-  const numY = useTransform(scrollYProgress, [0, 1], [46, -46]);
-  const flip = index % 2 === 1;
-
+import { tint } from "@/lib/tint";
+export { tint };
+export function ProjectLinks({ p }: { p: Project }) {
   return (
-    <article
-      ref={ref}
-      className="group relative grid gap-8 border-t hairline py-10 md:grid-cols-12 md:gap-10 md:py-16"
+    <div className="flex flex-wrap items-center gap-5 py-4">
+      <a
+        className="pill"
+        href={p.links.live}
+        target="_blank"
+        rel="noreferrer"
+        data-cursor="Open"
+      >
+        Live demo ↗
+      </a>
+      <a
+        className="story-link"
+        href={p.links.github}
+        target="_blank"
+        rel="noreferrer"
+      >
+        GitHub ↗
+      </a>
+    </div>
+  );
+}
+export function Browser({ p }: { p: Project }) {
+  const [slide, change] = useState(0);
+  const [hover, enter] = useState(false);
+  useEffect(() => {
+    if (!hover || matchMedia("(prefers-reduced-motion:reduce)").matches) return;
+    const timer = setInterval(() => change((n) => (n + 1) % 4), 1800);
+    return () => clearInterval(timer);
+  }, [hover]);
+  return (
+    <Link
+      className="browser"
+      data-cursor="View"
+      href={"/work/" + p.slug}
+      onMouseEnter={() => enter(true)}
+      onMouseLeave={() => {
+        enter(false);
+        change(0);
+      }}
+      aria-label={"Explore " + p.name}
     >
-      <motion.span
-        aria-hidden
-        style={{
-          y: reduced ? undefined : numY,
-          WebkitTextStroke: "1px rgba(22, 22, 22, 0.15)",
-          color: "transparent",
-        }}
-        className={`pointer-events-none absolute -top-2 z-0 hidden select-none font-display text-[9rem] font-bold leading-none lg:block ${
-          flip ? "right-0" : "left-0"
-        }`}
-      >
-        {String(index + 1).padStart(2, "0")}
-      </motion.span>
-
-      <Reveal
-        variant={flip ? "right" : "left"}
-        className={`relative z-10 md:col-span-7 ${flip ? "md:order-2 md:col-start-6" : ""}`}
-      >
-        <Link href={`/work/${project.slug}`} data-cursor="View" className="block">
-          <div className="relative aspect-[16/10] overflow-hidden rounded-md border hairline bg-muted">
-            <motion.div
-              style={{ y: reduced ? undefined : imgY }}
-              className="absolute inset-0 scale-[1.18] will-change-transform"
-            >
-              <img
-                src={project.image}
-                alt={`${project.name} preview`}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover transition-transform duration-[900ms] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
-              />
-            </motion.div>
-            <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-100" />
-            <div
-              aria-hidden
-              className="shine-sweep pointer-events-none absolute inset-y-0 w-1/3 bg-gradient-to-r from-transparent via-white/25 to-transparent"
-            />
-            <span className="absolute right-4 bottom-4 grid h-11 w-11 translate-y-2 place-items-center rounded-full bg-paper text-foreground text-lg opacity-0 shadow-lg transition-all duration-400 ease-out group-hover:translate-y-0 group-hover:opacity-100">
-              ↗
-            </span>
-            <span className="absolute left-4 top-4 rounded-full border border-paper/40 bg-foreground/45 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.25em] text-paper">
-              {project.year}
-            </span>
-          </div>
-        </Link>
-      </Reveal>
-
-      <div
-        className={`relative z-10 flex flex-col justify-between gap-6 md:col-span-4 ${flip ? "md:order-1 md:col-start-2" : "md:col-start-9"}`}
-      >
-        <Reveal variant={flip ? "left" : "right"} delay={0.08}>
-          <p className="font-mono text-[11px] uppercase tracking-[0.28em] text-muted-foreground">
-            <span className="text-foreground/50">
-              ({String(index + 1).padStart(2, "0")})
-            </span>{" "}
-            — {project.year}
-          </p>
-          <Link href={`/work/${project.slug}`} className="block">
-            <h3 className="text-display mt-3 text-[clamp(2rem,4vw,3.5rem)] font-medium transition-transform duration-500 ease-out group-hover:translate-x-1.5">
-              {project.name}
-            </h3>
-          </Link>
-          <p className="mt-3 max-w-md text-muted-foreground">{project.tagline}</p>
-        </Reveal>
-        <Reveal variant={flip ? "left" : "right"} delay={0.16}>
-          <div className="flex flex-wrap items-center gap-2">
-            {project.tech.slice(0, 4).map((t, ti) => (
-              <motion.span
-                key={t}
-                initial={reduced ? false : { opacity: 0, y: 8 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: 0.2 + ti * 0.05, duration: 0.4 }}
-                className="cursor-default rounded-full border hairline px-3 py-1 text-[11px] uppercase tracking-wider text-muted-foreground transition-colors duration-300 hover:border-foreground hover:bg-foreground hover:text-paper"
-              >
-                {t}
-              </motion.span>
-            ))}
-            <Magnetic strength={0.3} className="ml-auto">
-              <Link
-                href={`/work/${project.slug}`}
-                className="story-link inline-flex items-center gap-2 text-sm font-medium"
-              >
-                View case →
-              </Link>
-            </Magnetic>
-          </div>
-        </Reveal>
+      <span>
+        ● ● ● <span>{p.links.live?.split("/")[2]}</span>
+      </span>
+      <div>
+        {[p.image.trim(), p.frame1, p.frame2, p.frame3].map((src, i) => (
+          <img
+            key={src}
+            alt=""
+            src={src}
+            loading="lazy"
+            style={{ opacity: slide === i ? 1 : 0 }}
+          />
+        ))}
       </div>
-    </article>
+    </Link>
   );
 }
 
+function useProjectStack() {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const deck = ref.current!;
+    const cards = Array.from(
+      deck.querySelectorAll<HTMLElement>(".project-card"),
+    );
+    const enabled = matchMedia(
+      "(min-width:960px) and (min-height:720px) and (prefers-reduced-motion:no-preference)",
+    );
+    let frame = 0;
+    const ease = (v: number) => {
+      const t = Math.min(1, Math.max(0, v));
+      return t * t * (3 - 2 * t);
+    };
+    function update() {
+      frame = 0;
+      const box = deck.getBoundingClientRect();
+      if (!enabled.matches || box.bottom < 0 || box.top > innerHeight) return;
+      // Read the next card's leading edge before applying any transforms.
+      const tops = cards.map((card) => card.getBoundingClientRect().top);
+      cards.forEach((card, i) => {
+        const covered = tops
+          .slice(i + 1)
+          .reduce(
+            (sum, top) => sum + ease((innerHeight - top) / (innerHeight - 130)),
+            0,
+          );
+        card.style.setProperty("--scale", String(1 - covered * 0.033));
+        card.style.setProperty("--shade", String(covered * 0.075));
+      });
+    }
+    function schedule() {
+      if (!frame) frame = requestAnimationFrame(update);
+    }
+    const observer = new ResizeObserver(schedule);
+    observer.observe(deck);
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule);
+    enabled.addEventListener("change", schedule);
+    schedule();
+    return () => {
+      cancelAnimationFrame(frame);
+      observer.disconnect();
+      enabled.removeEventListener("change", schedule);
+      window.removeEventListener("scroll", schedule);
+      window.removeEventListener("resize", schedule);
+    };
+  }, []);
+  return ref;
+}
 export function FeaturedWork() {
+  const stack = useProjectStack();
+  const picks = [
+    projects.find((p) => p.slug === "agent-atlas")!,
+    projects.find((p) => p.slug === "gen-ui")!,
+    models[0],
+  ];
   return (
-    <section id="work" className="relative bg-background">
-      <div className="mx-auto max-w-[1600px] px-6 py-28 md:px-10 md:py-40">
-        <Reveal variant="blur">
-          <div className="mb-12 flex items-end justify-between gap-6 md:mb-20">
-            <div>
-              <SectionLabel index="(02)">Selected Work</SectionLabel>
-              <h2 className="text-display mt-4 text-[clamp(2.25rem,6vw,5rem)] font-medium">
-                Things I built
-                <span className="text-muted-foreground"> — end to end.</span>
-              </h2>
+    <section className="wrap picked" id="work">
+      <div className="bar flex-wrap">
+        <h2 className="headline">Selected work.</h2>
+        <Link href="/work" className="story-link">
+          All projects ↗
+        </Link>
+      </div>
+      <div className="deck" ref={stack}>
+        {picks.map((p, i) => (
+          <article
+            data-study={p.slug}
+            key={p.slug}
+            className="project-card wash lift"
+            style={
+              {
+                ...("github" in p ? { "--tint": p.tint } : tint(p)),
+                "--order": i,
+              } as CSSProperties & { "--order": number }
+            }
+          >
+            <div className="bar">
+              <span className="eyebrow">0{i + 1} / 03</span>
+              <span className="eyebrow">
+                {"github" in p ? "Machine learning" : "AI application"}
+              </span>
             </div>
-            <Link
-              href="/work"
-              className="story-link hidden shrink-0 text-sm font-medium md:inline-flex"
-            >
-              All projects →
-            </Link>
-          </div>
-        </Reveal>
-
-        <div>
-          {projects.map((p, i) => (
-            <ProjectRow key={p.slug} index={i} project={p} />
-          ))}
-        </div>
-
-        <div className="mt-10 flex md:hidden">
-          <Link href="/work" className="story-link text-sm font-medium">
-            All projects →
-          </Link>
-        </div>
+            <div className="split">
+              {"github" in p ? (
+                <Link
+                  className="lab-preview"
+                  href={"/work/" + p.slug}
+                  data-cursor="View"
+                >
+                  <span className="eyebrow">Logistic regression</span>
+                  <strong>{p.result}</strong>
+                  <span>Accuracy on the {p.test} test split</span>
+                  <div className="test-strip" aria-hidden="true" />
+                  <span className="eyebrow">
+                    Email → TF-IDF → Spam or legitimate
+                  </span>
+                </Link>
+              ) : (
+                <Browser p={p} />
+              )}
+              <div>
+                <h3 className="headline">
+                  <Link href={"/work/" + p.slug}>{p.name}</Link>
+                </h3>
+                <p className="lead">
+                  {"github" in p
+                    ? "I trained a classifier to flag spam using the words in an email."
+                    : p.tagline}
+                </p>
+                <p className="my-5 text-sm">{p.tech.slice(0, 4).join(" · ")}</p>
+                {"github" in p ? (
+                  <div className="flex flex-wrap gap-4 items-center py-4">
+                    <a
+                      className="pill"
+                      href={p.live}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      {p.liveLabel} ↗
+                    </a>
+                    <Link className="story-link" href={"/work/" + p.slug}>
+                      View study →
+                    </Link>
+                    <a
+                      href={p.github}
+                      className="story-link"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      GitHub ↗
+                    </a>
+                  </div>
+                ) : (
+                  <>
+                    <ProjectLinks p={p} />
+                    <Link className="story-link" href={"/work/" + p.slug}>
+                      Read case study →
+                    </Link>
+                  </>
+                )}
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+      <div className="bar flex-wrap">
+        <Link className="story-link" href="/work#ai">
+          AI projects ↗
+        </Link>
+        <Link className="story-link" href="/work#machine-learning">
+          Machine learning ↗
+        </Link>
+        <Link className="story-link" href="/work#deep-learning">
+          Deep learning ↗
+        </Link>
       </div>
     </section>
   );

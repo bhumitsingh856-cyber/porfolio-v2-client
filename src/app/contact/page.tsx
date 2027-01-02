@@ -79,8 +79,7 @@ export default function ContactPage() {
             <SectionLabel>Currently</SectionLabel>
             <p className="mt-4 text-lg leading-relaxed text-muted-foreground">
               Open to internships, freelance builds, and collaborations on AI
-              product work. Indian Standard Time, usually replies within 24
-              hours.
+              and machine learning projects.
             </p>
           </div>
         </div>

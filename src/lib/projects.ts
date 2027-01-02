@@ -27,7 +27,8 @@ export const projects: Project[] = [
     frame3: "/agent-atlas/rag.png",
     // // logo:"/agent-atlas/logo.png",
     role: "Deep Research Platform",
-    tagline: "Multi-agent deep research with citations, diagrams, and RAG chat.",
+    tagline:
+      "Multi-agent deep research with citations, diagrams, and RAG chat.",
     summary:
       "Deep research platform using LangGraph multi-agent orchestration. Breaks topics into parallel research streams, generates structured reports with citations, Mermaid diagrams & KaTeX math, and enables RAG chat. Multi-provider model routing with automatic writer fallback.",
     features: [
@@ -82,15 +83,15 @@ export const projects: Project[] = [
     slug: "gen-ui",
     name: "Gen UI",
     year: "April 2026",
-    image: " /gen-ui/gen-ui.png",
+    image: "/gen-ui/gen-ui.png",
     frame1: "/gen-ui/ui.png",
     frame2: "/gen-ui/f2.png",
     frame3: "/gen-ui/dash.png",
     // // logo:"/gen-ui/logo.png",
     role: "AI Frontend builder",
-    tagline: "Convert your idea into a complete React app.",
+    tagline: "Generate and edit a React interface from a text prompt.",
     summary:
-      "AI-powered frontend builder. Converts natural language prompts into multi-file React applications with live preview, built-in editor, AI component updation, and one-click download. Uses Fireworks AI (Deepseek-v4-flash) for generation and Groq for error correction and AI updation.",
+      "AI-powered frontend builder. Converts natural language prompts into multi-file React applications with live preview, built-in editor, AI component editing, and one-click download. Uses Fireworks AI (Deepseek-v4-flash) for generation and Groq for error correction and AI edits.",
     features: [
       "Full multi-file project generation",
       "Clean component structure",
@@ -98,7 +99,7 @@ export const projects: Project[] = [
       "AI-based error correction",
       "Downloadable code",
       "Shareable live link",
-      "UI Assistant for file updation",
+      "UI Assistant for file edits",
       "Clerk Authentication",
     ],
     tech: [
@@ -128,7 +129,7 @@ export const projects: Project[] = [
     tagline:
       "Multi-channel conversational AI for campus student services with LangGraph orchestration.",
     summary:
-      "Campus Assistant is an intelligent conversational AI agent that provides students with instant access to academic information, attendance records, syllabus, placements, and campus resources. Powered by LangGraph for agentic workflow orchestration, the system features tool-calling capabilities, PostgreSQL-backed session persistence, and Pinecone vector-based retrieval. Deployed across Telegram, WhatsApp, and Web, it consolidates campus services into a unified chat interface.",
+      "I built Campus Assistant to look up attendance, syllabi and campus information. LangGraph routes questions to tools, PostgreSQL stores conversation state and Pinecone searches institutional documents. The interfaces include Telegram, WhatsApp and the web.",
     features: [
       "Real-time attendance retrieval via portal integration",
       "Syllabus access for engineering branches (CSE, CSE-AIML, CSE-DS, CS-IT)",
@@ -190,7 +191,7 @@ export const projects: Project[] = [
     frame3: "/orion-ai/gen.png",
     // // logo:"/orion-ai/logo.png",
     role: "Multimodal AI Workspace",
-    tagline: "Explore, create, and analyze—all in one seamless AI experience.",
+    tagline: "Ask questions about documents, search the web and generate images.",
     summary:
       "Unified multimodal AI workspace combining RAG, vision understanding, image generation, and web search. Built with Next.js, LangChain JS, Pinecone, and MongoDB. Features persistent chat memory and Clerk authentication.",
     features: [

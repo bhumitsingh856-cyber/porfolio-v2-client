@@ -1,0 +1,26 @@
+.study {
+  --tint: #ee805a;
+}
+.grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 4vw;
+  align-items: center;
+}
+.network {
+  background: #241d1c;
+  color: #ffdac7;
+  border-radius: 16px;
+  padding: clamp(16px, 2vw, 38px);
+}
+.network svg {
+  width: 100%;
+  display: block;
+  margin-top: 12px;
+}
+@media (max-width: 959px) {
+  .grid {
+    grid-template-columns: 100%;
+    gap: 26px;
+  }
+}

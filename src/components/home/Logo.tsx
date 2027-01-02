@@ -166,7 +166,7 @@ export function PixelBot({
                 }}
                 animate={{
                   scale: isHovered ? [1, 1.12, 1] : 1,
-                  backgroundColor: isHovered ? "#8f8680" : "#171512",
+                  backgroundColor: isHovered ? "#8f8680" : "var(--foreground)",
                 }}
                 transition={{ duration: 0.25, delay: (x + y) * 0.015 }}
               />
